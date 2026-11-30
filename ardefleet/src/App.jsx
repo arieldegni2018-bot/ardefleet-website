@@ -51,7 +51,7 @@ const SERVICES = [
   },
   {
     icon: '💬',
-    title: 'Live Tracking & Text Updates',
+    title: 'Text Updates',
     text: 'Two-way text updates from pickup to doorstep.',
   },
   {
@@ -65,6 +65,47 @@ const SERVICES = [
     text: 'We collect returns from your customer\u2019s door.',
   },
 ]
+
+const WHY_POINTS = [
+  {
+    title: 'Talk to a real person',
+    text: 'Call or text 980-309-8625 \u2014 no app, no ticket queue.',
+  },
+  {
+    title: 'You pick the time',
+    text: 'Scheduled pickup windows, not whoever happens to be nearby.',
+  },
+  {
+    title: 'Photo proof on every delivery',
+    text: 'A photo at the door, with text updates along the way.',
+  },
+  {
+    title: 'Built for Charlotte stores',
+    text: 'Local shops, auction buyers, and online sellers \u2014 not just restaurant runs.',
+  },
+]
+
+const INDUSTRIES = [
+  {
+    title: 'Retail Delivery',
+    text: 'Local stores and auction buyers \u2014 we pick up and deliver your customers\u2019 orders.',
+  },
+  {
+    title: 'Auto Parts Delivery',
+    text: 'Parts, tires, and supplies delivered to shops and customers around Charlotte.',
+  },
+  {
+    title: 'E-Commerce Delivery',
+    text: 'Online sellers \u2014 we deliver your orders to your customers\u2019 doors.',
+  },
+  {
+    title: 'Small Business Courier Services',
+    text: 'Documents, packages, and supplies for small businesses that need a reliable courier.',
+  },
+]
+
+const TRUST_LINE =
+  'ARDE Fleet is the trade name of Ariel\u2019s Group Consulting Inc, a North Carolina corporation. USDOT 4279503 (intrastate).'
 
 function makeRefCode() {
   const now = new Date()
@@ -111,7 +152,7 @@ function Header({ page, goTo }) {
             className={page === 'quote' ? 'nav-btn active' : 'nav-btn'}
             onClick={() => goTo('quote')}
           >
-            Customer Log
+            Request Delivery
           </button>
           <button
             className={page === 'partners' ? 'nav-btn active' : 'nav-btn'}
@@ -167,6 +208,7 @@ function Footer() {
             ))}
           </div>
         </div>
+        <p className="footer-trust">{TRUST_LINE}</p>
         <div className="footer-notice">
           <strong>Please note:</strong> {NOTICE}
           <br />
@@ -238,6 +280,9 @@ function HomePage({ goTo }) {
           </div>
           <h1>ARDE FLEET</h1>
           <p className="hero-tagline">{TAGLINE}</p>
+          <p className="hero-headline">
+            Reliable Last-Mile Delivery Solutions for Charlotte Businesses.
+          </p>
           <div className="hero-contact">
             <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -250,6 +295,21 @@ function HomePage({ goTo }) {
             <button className="btn btn-outline" onClick={() => goTo('partners')}>
               Partner With Us
             </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section why-section">
+        <div className="container">
+          <h2 className="section-title">Why ARDE Fleet?</h2>
+          <p className="section-sub">Not an app. A local team you can call.</p>
+          <div className="services-grid">
+            {WHY_POINTS.map((w) => (
+              <article className="service-card" key={w.title}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -296,6 +356,23 @@ function HomePage({ goTo }) {
             Local pickup and delivery, done the way your customers expect.
           </p>
           <ServicesGrid />
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="section-title">Industries we serve</h2>
+          <p className="section-sub">
+            Specialized delivery for the businesses that need it most.
+          </p>
+          <div className="services-grid">
+            {INDUSTRIES.map((ind) => (
+              <article className="service-card" key={ind.title}>
+                <h3>{ind.title}</h3>
+                <p>{ind.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -414,7 +491,7 @@ function QuotePage() {
   return (
     <section className="section">
       <div className="container form-page">
-        <h2 className="section-title">Customer Log</h2>
+        <h2 className="section-title">Request Delivery</h2>
         <p className="section-sub">
           Schedule your pickup and drop-off — request a quote.
         </p>

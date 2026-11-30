@@ -255,6 +255,21 @@ img {
   margin-bottom: 24px;
 }
 
+.hero-headline {
+  color: var(--white);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.why-section {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
 .hero-contact {
   display: flex;
   justify-content: center;
@@ -724,6 +739,13 @@ img {
   color: var(--gold-light);
 }
 
+.footer-trust {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cfd8cf;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 820px) {
@@ -733,6 +755,10 @@ img {
 
   h2 {
     font-size: 1.45rem;
+  }
+
+  .hero-headline {
+    font-size: 1.15rem;
   }
 
   .section {
